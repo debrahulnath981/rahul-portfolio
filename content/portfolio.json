@@ -1,0 +1,258 @@
+{
+  "projects": [
+    {
+      "slug": "geosense",
+      "title": "GeoSense Agent 2.0",
+      "discipline": "Geospatial AI",
+      "place": "Mumbai, India",
+      "status": "In development",
+      "description": "A tool-using GeoAI agent for spatial queries, site screening and 3D exploration.",
+      "intro": "GeoSense explores how a natural-language question can become a traceable spatial analysis. The Mumbai case study uses roads, hospitals and ward boundaries to demonstrate candidate-site screening.",
+      "tools": [
+        "LangGraph",
+        "FastAPI",
+        "MCP",
+        "PostGIS",
+        "CesiumJS"
+      ],
+      "image": "geosense.webp",
+      "imageAlt": "Illustrative street network with selected candidate points",
+      "figure": "GeoSense interface screenshot pending.",
+      "question": "How can a language-model agent answer a location question using the same spatial evidence a GIS analyst would check?",
+      "workflow": [
+        [
+          "Build the spatial inputs",
+          "Prepare the municipal study boundary, candidate points and OpenStreetMap features in PostGIS. Compute distances in a projected coordinate system so the screening variables are in metres."
+        ],
+        [
+          "Run the relevant tools",
+          "Use LangGraph to interpret the question, call spatial tools through FastAPI and MCP, and keep the tool outputs available when composing the response."
+        ],
+        [
+          "Present the evidence",
+          "Return the spatial findings with the criteria and input layers used. CesiumJS is part of the 3D visualisation work."
+        ]
+      ],
+      "output": "The project includes a Mumbai candidate grid and distance features for roads and hospitals. Flood risk is a planned screening criterion that needs a verified flood layer before it can inform a suitability result.",
+      "category": "geoai",
+      "documents": []
+    },
+    {
+      "slug": "jhargram-drought",
+      "title": "Agricultural Drought Mapping",
+      "discipline": "Remote sensing",
+      "place": "Jhargram, West Bengal",
+      "status": "2001–2024 study period",
+      "description": "Monthly satellite and climate data for tracking vegetation stress in Jhargram district.",
+      "intro": "This study brings satellite observations and gridded climate data onto a common monthly grid to examine the timing and geography of agricultural drought across Jhargram district.",
+      "tools": [
+        "Google Earth Engine",
+        "Python",
+        "Rasterio",
+        "CHIRPS",
+        "ERA5-Land"
+      ],
+      "image": "jhargram.webp",
+      "imageAlt": "Illustrative agricultural mosaic in ochre, olive and green",
+      "figure": "Jhargram drought map pending.",
+      "question": "Where and when does vegetation stress recur across Jhargram, and how does it relate to rainfall, surface temperature and soil moisture?",
+      "workflow": [
+        [
+          "Assemble monthly inputs",
+          "Prepare vegetation, land-surface temperature and surface-water indices alongside CHIRPS rainfall and ERA5-Land soil moisture for 2001–2024."
+        ],
+        [
+          "Align the rasters",
+          "Resample the inputs to a shared analysis grid and check spatial alignment before comparing layers and dates."
+        ],
+        [
+          "Calculate drought indicators",
+          "Use the Vegetation Condition Index (VCI) and Temperature Condition Index (TCI) to derive the Vegetation Health Index (VHI) for each month."
+        ]
+      ],
+      "output": "The workflow produced 288 monthly rasters for each of VCI, TCI and VHI. These layers support seasonal summaries, drought severity maps and later analysis of recurring stress.",
+      "category": "environment",
+      "documents": []
+    },
+    {
+      "slug": "india-isoscape",
+      "title": "India Precipitation Isoscape",
+      "discipline": "Spatial statistics",
+      "place": "India",
+      "status": "IISc research internship",
+      "description": "Regression kriging and uncertainty mapping for oxygen isotopes in precipitation across India.",
+      "intro": "Precipitation isotope measurements describe how the isotopic composition of rainfall varies across space. This internship project at the Divecha Centre for Climate Change, IISc, modelled precipitation δ¹⁸O across India.",
+      "tools": [
+        "Python",
+        "Regression kriging",
+        "Geostatistics",
+        "Rasterio"
+      ],
+      "image": "isoscape.webp",
+      "imageAlt": "Illustrative smooth interpolation surface with scattered observation markers",
+      "figure": "India isoscape and uncertainty figures pending.",
+      "question": "How can observations from precipitation sampling stations and gridded environmental predictors be combined into a national δ¹⁸O surface with an estimate of uncertainty?",
+      "workflow": [
+        [
+          "Summarise the observations",
+          "Calculate rainfall-weighted isotope values for the June–September monsoon and prepare station observations for spatial modelling."
+        ],
+        [
+          "Model the broad spatial pattern",
+          "Fit a multiple linear regression using latitude, elevation, distances to the Arabian Sea and Bay of Bengal, wind and relative humidity."
+        ],
+        [
+          "Interpolate the residuals",
+          "Compare variogram models and use ordinary kriging to estimate the residual surface. Add that surface to the regression predictions to produce the isoscape."
+        ]
+      ],
+      "output": "The analysis produced a national regression-kriging isoscape and uncertainty layers. Leave-one-out validation was used to assess the regression baseline.",
+      "category": "environment",
+      "documents": [
+        [
+          "Internship presentation (PowerPoint)",
+          "/assets/documents/india-isoscape-internship-presentation.pptx"
+        ],
+        [
+          "IISc internship certificate",
+          "/assets/documents/iisc-internship-certificate.webp"
+        ]
+      ]
+    },
+    {
+      "slug": "geocart-ai",
+      "title": "GeoCart_AI",
+      "discipline": "Digital cartography",
+      "place": "Python mapping prototype",
+      "status": "Prototype",
+      "description": "A Python prototype for turning geospatial layers into reusable map layouts.",
+      "intro": "GeoCart_AI explores a programmatic path from geospatial data to thematic map layouts. The prototype focuses on the cartography pipeline, including reading boundaries and preparing a map from spatial layers.",
+      "tools": [
+        "Python",
+        "GeoPandas",
+        "GIS",
+        "Thematic mapping"
+      ],
+      "image": "geocart.webp",
+      "imageAlt": "Illustrative stack of map layers with terrain contours and a highlighted area",
+      "figure": "GeoCart_AI interface or map export pending.",
+      "question": "How can a repeatable map-building pipeline reduce the manual work involved in preparing thematic GIS layouts?",
+      "workflow": [
+        [
+          "Read geographic inputs",
+          "Load boundary data in a Python mapping module and use a small test map to exercise the input pipeline."
+        ],
+        [
+          "Build the map layout",
+          "Use thematic layers and administrative boundaries as the basis for a reusable visual layout."
+        ],
+        [
+          "Test the workflow",
+          "Evaluate boundary loading and map creation with local sample files before treating the prototype as a reusable application."
+        ]
+      ],
+      "output": "The current work is an early Python prototype. The cartography module and test script are the basis for further input validation and repeatable exports.",
+      "category": "cartography",
+      "documents": []
+    },
+    {
+      "slug": "dulung-soil-erosion",
+      "title": "Dulung River Basin Soil Erosion",
+      "discipline": "Environmental GIS",
+      "category": "environment",
+      "place": "Jhargram, West Bengal",
+      "status": "M.Sc. dissertation · Published research",
+      "description": "A RUSLE-based soil erosion assessment in Google Earth Engine for the Dulung River Basin.",
+      "intro": "My M.Sc. dissertation assessed water-driven soil erosion in the Dulung River Basin using the Revised Universal Soil Loss Equation (RUSLE). The study was later published with my co-authors.",
+      "tools": [
+        "Google Earth Engine",
+        "RUSLE",
+        "CHIRPS",
+        "SRTM",
+        "Sentinel-2"
+      ],
+      "image": null,
+      "question": "How does estimated soil loss vary across the Dulung River Basin, and where is erosion risk concentrated?",
+      "workflow": [
+        [
+          "Prepare environmental data",
+          "Combine gridded rainfall, elevation, soil texture, satellite imagery and land-cover data in Google Earth Engine."
+        ],
+        [
+          "Calculate the RUSLE factors",
+          "Estimate rainfall erosivity, soil erodibility, slope length and steepness, cover management, and support practice."
+        ],
+        [
+          "Map estimated erosion",
+          "Combine the factor layers to estimate spatial variation in annual soil loss and classify erosion risk."
+        ]
+      ],
+      "output": "The published study maps estimated soil erosion across the basin to support soil and watershed conservation planning.",
+      "documents": [
+        [
+          "Read the published study",
+          "https://www.maned.org/journals/index.php/gess/article/view/11"
+        ]
+      ]
+    },
+    {
+      "slug": "chennai-flood-risk",
+      "title": "Urban Flood Risk in Chennai",
+      "discipline": "Urban flood risk",
+      "place": "Chennai, Tamil Nadu",
+      "status": "Published research",
+      "category": "environment",
+      "description": "Satellite and terrain analysis of urban expansion, flood hotspots and stormwater drainage gaps.",
+      "intro": "This study examines how urbanisation and stormwater infrastructure relate to flood risk in the Chennai Metropolitan Area.",
+      "tools": [
+        "Landsat",
+        "Google Earth Engine",
+        "SRTM",
+        "GIS"
+      ],
+      "question": "Where do expanding impervious surfaces, terrain-driven runoff and historical flood hotspots coincide with gaps in stormwater drainage?",
+      "workflow": [
+        [
+          "Track urban expansion",
+          "Use Landsat imagery to classify land cover and compare impervious surface growth from 2000 to 2024."
+        ],
+        [
+          "Analyse terrain and flood records",
+          "Use elevation-derived flow accumulation and terrain wetness alongside historical flood locations."
+        ],
+        [
+          "Identify priority areas",
+          "Compare flood hotspots and drainage coverage to locate areas where stormwater infrastructure planning could reduce risk."
+        ]
+      ],
+      "output": "The study identified overlapping risk factors in western and southern peri-urban areas, where recent development intersects with natural drainage pathways and historical flood hotspots.",
+      "documents": [
+        [
+          "Project presentation (PowerPoint)",
+          "/assets/documents/chennai-flood-risk-presentation.pptx"
+        ],
+        [
+          "Read the published study",
+          "https://www.maned.org/journals/index.php/gess/article/view/15"
+        ]
+      ]
+    }
+  ],
+  "contact": {
+    "email": "debrahulnath981@gmail.com",
+    "profiles": [
+      [
+        "LinkedIn",
+        "https://www.linkedin.com/in/debrahulnath/"
+      ],
+      [
+        "GitHub",
+        "https://github.com/debrahulnath981"
+      ],
+      [
+        "Google Scholar",
+        "https://scholar.google.com/citations?user=cEjyWZQAAAAJ&hl=en"
+      ]
+    ]
+  }
+}

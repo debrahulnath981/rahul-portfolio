@@ -1,0 +1,201 @@
+{
+  "search_description": "Rahul Debnath is an M.Tech Geoinformatics student at the University of Madras. Explore his GIS, remote sensing and geospatial AI projects and research.",
+  "summary": "I’m an M.Tech Geoinformatics student at the University of Madras. I use field observations, satellite imagery and spatial models to study environmental and urban questions.",
+  "expertise": [
+    [
+      "GIS & field mapping",
+      "From field observations to usable basemaps and thematic layers.",
+      [
+        "ArcGIS Pro and QGIS",
+        "CAD-to-GIS and georeferencing",
+        "QField, GPS and DGPS"
+      ]
+    ],
+    [
+      "Remote sensing & spatial statistics",
+      "Satellite and climate data for drought, flood risk and environmental change.",
+      [
+        "Google Earth Engine and Rasterio",
+        "Raster analysis and time series",
+        "Regression kriging"
+      ]
+    ],
+    [
+      "GeoAI & digital cartography",
+      "Python workflows for spatial decision support and map production.",
+      [
+        "Python and GeoPandas",
+        "LangGraph, FastAPI and MCP",
+        "PostGIS and CesiumJS"
+      ]
+    ]
+  ],
+  "practice": [
+    {
+      "id": "valsad-flood-risk",
+      "label": "Urban flood risk",
+      "title": "Flood-risk assessment in Valsad",
+      "place": "PEA Design Consultant Pvt. Ltd. · Gujarat",
+      "summary": "Converted CAD drawings to GIS layers, georeferenced maps, prepared the city basemap and supported field documentation using QField.",
+      "documents": []
+    },
+    {
+      "id": "precipitation-mapping",
+      "label": "Climate research",
+      "title": "Mapping precipitation isotopes across India",
+      "place": "Divecha Centre for Climate Change · IISc Bengaluru",
+      "summary": "Prepared observations from 47 stations and tested regression, geostatistical and machine-learning methods for spatial prediction.",
+      "project": "/projects/india-isoscape/",
+      "documents": [
+        [
+          "IISc internship certificate",
+          "/assets/documents/iisc-internship-certificate.webp"
+        ],
+        [
+          "Internship presentation (PowerPoint)",
+          "/assets/documents/india-isoscape-internship-presentation.pptx"
+        ]
+      ]
+    },
+    {
+      "id": "tieer-field-surveys",
+      "label": "Field surveys",
+      "title": "Rural development and environmental surveys in Jhargram",
+      "place": "Tropical Institute of Earth and Environmental Research · West Bengal",
+      "summary": "Carried out field surveys with GPS/DGPS and Total Station and assisted eco-tourism planning research in the Jungle Mahal region.",
+      "documents": [
+        [
+          "TIEER experience letter (PDF)",
+          "/assets/documents/tieer-experience-letter.pdf"
+        ]
+      ]
+    }
+  ],
+  "experience": [
+    [
+      "2026",
+      "GIS Intern",
+      "PEA Design Consultant Pvt. Ltd.",
+      "Basemap preparation, field data collection and spatial documentation for the Valsad flood-risk and mitigation project."
+    ],
+    [
+      "2026",
+      "Research Intern",
+      "Divecha Centre for Climate Change, IISc Bengaluru",
+      "Data preparation, regression modelling and geostatistical analysis for the India precipitation δ¹⁸O isoscape."
+    ],
+    [
+      "2023–2025",
+      "Surveyor & Assistant Technician",
+      "Tropical Institute of Earth and Environmental Research",
+      "Field surveys and spatial data collection for rural development and environmental assessment in Jhargram."
+    ]
+  ],
+  "education": [
+    [
+      "2025–2027 · In progress",
+      "M.Tech in Geoinformatics",
+      "University of Madras"
+    ],
+    [
+      "2023–2025",
+      "M.Sc in Geography",
+      "Sadhu Ramchand Murmu University of Jhargram"
+    ],
+    [
+      "2020–2023",
+      "B.A in Geography",
+      "Sitalkuchi College, Cooch Behar Panchanan Barma University"
+    ]
+  ],
+  "publications": [
+    [
+      "Urban flood risk",
+      "Urbanisation, flood risk and stormwater infrastructure in Chennai",
+      "Rahul Debnath and Prahallad Barman",
+      "https://www.maned.org/journals/index.php/gess/article/view/15"
+    ],
+    [
+      "Soil erosion",
+      "RUSLE soil erosion assessment in the Dulung River Basin",
+      "Rahul Debnath, Prasanna Mahata and Kisor Dandapat",
+      "https://www.maned.org/journals/index.php/gess/article/view/11"
+    ],
+    [
+      "Coastal vulnerability",
+      "Land cover change and coastal inundation in the Indian Sundarbans",
+      "Prahallad Barman, Rahul Debnath and Moumita Kisku",
+      "https://www.maned.org/journals/index.php/gess/article/view/13"
+    ],
+    [
+      "Forest fire susceptibility",
+      "Forest fire susceptibility in Jhargram and Paschim Medinipur",
+      "Prasanna Mahata, Prahallad Barman, Nandita Mahata and Rahul Debnath",
+      "https://www.maned.org/journals/index.php/gess/article/view/14"
+    ]
+  ],
+  "presentations": [
+    {
+      "date": "21–28 August 2026",
+      "type": "Research presentation",
+      "title": "Integrated coastal vulnerability assessment of the Indian Sundarbans",
+      "event": "Eight-Day Multi-Disciplinary International Seminar · Hybrid",
+      "summary": "Presented a study of coastal vulnerability using GIS, remote sensing and DEM-based inundation modelling in South 24 Parganas, West Bengal.",
+      "documents": []
+    },
+    {
+      "date": "27 September 2024",
+      "type": "Seminar participation",
+      "title": "International Seminar on Village Tourism and Sustainable Rural Development",
+      "event": "TIEER and Global Forum for Sustainable Rural Development, South Asia · Jamboni, Jhargram",
+      "documents": []
+    }
+  ],
+  "credentials": [
+    {
+      "category": "Remote sensing & UAV",
+      "title": "Satellite Applications for Climate Change",
+      "issuer": "Center for Sustainable Environment and Education",
+      "date": "May 2026"
+    },
+    {
+      "category": "Remote sensing & UAV",
+      "title": "Satellite Data Analysis for Weather and Climate",
+      "issuer": "Indian Institute of Tropical Meteorology, Pune",
+      "date": "March 2026"
+    },
+    {
+      "category": "Remote sensing & UAV",
+      "title": "Drone Image Processing",
+      "issuer": "Bengal Institute of Remote Sensing and GIS",
+      "date": "January 2026",
+      "file": "/assets/documents/drone-image-processing.webp"
+    },
+    {
+      "category": "GIS & spatial computing",
+      "title": "Geospatial Raster Data Analytics in Python",
+      "issuer": "LinkedIn Learning",
+      "date": "April 2026",
+      "file": "/assets/documents/geospatial-raster-data-analytics-python.pdf"
+    },
+    {
+      "category": "GIS & spatial computing",
+      "title": "The Systems Approach to ArcGIS: An Introduction",
+      "issuer": "Esri Training",
+      "date": "December 2025"
+    },
+    {
+      "category": "Computing & applications",
+      "title": "Tally ERP 9",
+      "issuer": "STP Computer Education",
+      "date": "2024"
+    },
+    {
+      "category": "Computing & applications",
+      "title": "Advance Diploma in Computer Application (ADCA)",
+      "issuer": "Bharatiya Yuva Computer Saksharata Mission",
+      "date": "2019"
+    }
+  ],
+  "bio": "My fieldwork in Jhargram, urban flood-risk mapping in Valsad and climate research at IISc have shaped how I work with spatial data. I’m interested in mapping environmental change and making spatial analysis easier to use in research and planning."
+}

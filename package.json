@@ -1,0 +1,9 @@
+{
+  "name": "rahul-debnath-portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "python3 build.py",
+    "check": "python3 tools/check_site.py"
+  }
+}
