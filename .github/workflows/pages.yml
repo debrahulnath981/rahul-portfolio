@@ -1,4 +1,4 @@
-name: Publish portfolio
+﻿name: Publish portfolio
 
 on:
   push:
@@ -29,7 +29,7 @@ jobs:
         uses: actions/configure-pages@v5
       - name: Build and validate
         env:
-          SITE_ORIGIN: ${{ steps.pages.outputs.base_url }}
+          SITE_ORIGIN: https://rahuldebnath.info
         run: |
           python3 build.py
           python3 tools/check_site.py
@@ -40,3 +40,4 @@ jobs:
       - name: Publish to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
