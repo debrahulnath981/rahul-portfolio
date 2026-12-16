@@ -18,14 +18,9 @@ CONTENT = json.loads((ROOT / 'content' / 'portfolio.json').read_text(encoding='u
 PROJECTS = CONTENT['projects']
 CONTACT = CONTENT['contact']
 FORM_SETTINGS = json.loads((ROOT / 'content' / 'contact.json').read_text(encoding='utf-8'))
-FORM_URL = FORM_SETTINGS['form_url'].strip()
-if FORM_URL:
-    form = urlsplit(FORM_URL)
-    if form.scheme != 'https' or form.netloc != 'docs.google.com' or not re.fullmatch(
-        r'/forms/d/e/[A-Za-z0-9_-]+/viewform', form.path
-    ):
-        raise SystemExit('Use the public Google Forms URL from Embed HTML in content/contact.json.')
-    FORM_URL = f'https://docs.google.com{form.path}'
+FORM_URL = FORM_SETTINGS.get('app_script_url', '').strip()
+if FORM_URL and not re.fullmatch(r'https://script\.google\.com/macros/s/[A-Za-z0-9_-]+/exec', FORM_URL):
+    raise SystemExit('Use the Google Apps Script Web app URL ending in /exec in content/contact.json.')
 PROFILE = json.loads((ROOT / 'content' / 'profile.json').read_text(encoding='utf-8'))
 UPDATES = sorted(
     json.loads((ROOT / 'content' / 'updates.json').read_text(encoding='utf-8')),
@@ -182,7 +177,7 @@ def page(path, title, description, active, body, schema=None, social_image='rive
       <button type="button" class="drawer-close" aria-label="Close message panel" data-close-message>×</button>
     </div>
     <p class="contact-lede">Tell me what you’d like to work on. I’ll reply to the email you provide.</p>
-    {message_contact()}
+    {message_form('drawer')}
   </dialog>
 </body>
 </html>
@@ -234,20 +229,43 @@ def profile_links():
     return '<ul class="profile-links" aria-label="Professional profiles">' + ''.join(items) + '</ul>'
 
 
-def message_contact(embed=False):
+def message_form(prefix):
     if not FORM_URL:
         email = escape(CONTACT['email'])
-        return f'<div class="contact-form"><a class="button button-mint" href="mailto:{email}">Email Rahul</a></div>'
-
-    link = escape(FORM_URL)
-    iframe = ''
-    if embed:
-        iframe = f'<iframe src="{link}?embedded=true" title="Contact Rahul Debnath" loading="lazy"></iframe>'
-    return f'''
-      <div class="contact-form">
-        <a class="button button-mint" href="{link}" target="_blank" rel="noopener">Open message form</a>
-        {iframe}
-      </div>'''
+        return f'<p><a class="button button-mint" href="mailto:{email}">Email Rahul</a></p>'
+    options = ''.join(f'<option value="{key}">{escape(label)}</option>' for key, label in TOPICS)
+    return f"""
+      <form class="message-form" action="{escape(FORM_URL)}" method="post" data-receipt="{prefix}-receipt">
+        <div class="form-pair">
+          <label for="{prefix}-name">Your name <span>*</span>
+            <input id="{prefix}-name" name="name" autocomplete="name" maxlength="100" placeholder="Full name" required>
+          </label>
+          <label for="{prefix}-email">Email <span>*</span>
+            <input id="{prefix}-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required>
+          </label>
+        </div>
+        <label for="{prefix}-organization">Organization <small>optional</small>
+          <input id="{prefix}-organization" name="organization" autocomplete="organization" maxlength="140" placeholder="Company, university or team">
+        </label>
+        <label for="{prefix}-topic">What would you like to discuss? <span>*</span>
+          <select id="{prefix}-topic" name="topic" required>
+            <option value="">Choose a topic</option>{options}
+          </select>
+        </label>
+        <label for="{prefix}-message">Your message <span>*</span>
+          <textarea id="{prefix}-message" name="message" rows="4" maxlength="4000" placeholder="Tell me about the opportunity, project or question you have in mind." required></textarea>
+        </label>
+        <label for="{prefix}-link">Related link <small>optional</small>
+          <input id="{prefix}-link" name="link" type="url" maxlength="500" placeholder="https://">
+        </label>
+        <label hidden>Leave blank <input name="website" autocomplete="off" tabindex="-1"></label>
+        <p class="form-note">Required fields are marked *. Replies go to your email.</p>
+        <button class="button button-mint form-submit" type="submit">Send message</button>
+        <input type="hidden" name="request_id">
+      </form>
+      <p class="form-status" role="status" aria-atomic="true" hidden></p>
+      <iframe id="{prefix}-receipt" name="{prefix}-receipt" class="message-receipt"
+        src="about:blank" title="Message delivery status" hidden></iframe>"""
 
 
 def file_links(documents):
@@ -361,7 +379,7 @@ def education_section():
 
 def contact_area(heading='h2'):
     email = escape(CONTACT['email'])
-    topics = ''.join(f'<li><a href="#contact-form">{escape(label)}</a></li>' for _, label in TOPICS)
+    topics = ''.join(f'<li><a href="#contact-form" data-contact-topic="{key}">{escape(label)}</a></li>' for key, label in TOPICS)
     return f"""
     <section class="contact-section" id="contact" aria-labelledby="contact-title">
       <div class="shell section contact-layout">
@@ -376,7 +394,7 @@ def contact_area(heading='h2'):
         </div>
         <div class="contact-panel" id="contact-form">
           <h{'2' if heading == 'h1' else '3'}>Send a message</h{'2' if heading == 'h1' else '3'}>
-          {message_contact(embed=True)}
+          {message_form('contact')}
           <details class="delivery-info">
             <summary>How your message is delivered</summary>
             <p>Rahul can reply using the email address you provide.</p>

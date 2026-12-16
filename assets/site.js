@@ -161,3 +161,37 @@ if (drawer && typeof drawer.showModal === 'function') {
   drawer.querySelector('[data-close-message]').addEventListener('click', () => drawer.close());
   drawer.addEventListener('close', () => opener?.focus());
 }
+
+for (const link of document.querySelectorAll('[data-contact-topic]')) {
+  link.addEventListener('click', event => {
+    const topic = document.getElementById('contact-topic');
+    if (!topic) return;
+    event.preventDefault();
+    topic.value = link.dataset.contactTopic;
+    topic.focus({preventScroll: true});
+    document.getElementById('contact-form').scrollIntoView();
+  });
+}
+
+for (const form of document.querySelectorAll('.message-form')) {
+  const receipt = document.getElementById(form.dataset.receipt);
+  const status = form.nextElementSibling;
+  const requestId = form.elements.namedItem('request_id');
+
+  form.addEventListener('input', () => {
+    requestId.value = '';
+  });
+
+  form.addEventListener('submit', () => {
+    requestId.value ||= crypto.randomUUID();
+    form.target = receipt.name;
+    receipt.hidden = false;
+    status.textContent = 'Sending your message…';
+    status.hidden = false;
+    receipt.scrollIntoView({ block: 'nearest' });
+  });
+
+  receipt.addEventListener('load', () => {
+    if (!receipt.hidden) status.hidden = true;
+  });
+}
